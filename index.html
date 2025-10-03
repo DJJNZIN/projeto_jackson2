@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Projeto JavaScript - Todas as Missões</title>
+  <style>
+    body { font-family: sans-serif; background: #121212; color: #eee; margin: 0; padding: 20px; }
+    header, footer { text-align: center; margin-bottom: 30px; }
+    section { border: 1px solid #333; padding: 20px; margin-bottom: 40px; border-radius: 8px; background: #1e1e1e; }
+    h2 { color: #0f0; }
+    button, input, select { margin: 5px; padding: 8px; }
+    .lamp { width: 40px; height: 40px; border-radius: 50%; background: #333; display: inline-block; margin: 5px; }
+    .acesa { box-shadow: 0 0 20px 5px; }
+    .r { background: red; }
+    .a { background: yellow; }
+    .v { background: green; }
+    ul { list-style: none; padding: 0; }
+    li { margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Projeto JavaScript – Todas as Missões</h1>
+  <p>Missões 1 a 10 integradas em uma só página</p>
+</header>
+
+<!-- Missão 01 -->
+<section>
+  <h2>Missão 01 – Botões Básicos</h2>
+  <h3 id="titulo01">Título original</h3>
+  <p id="msg01">Mensagem original.</p>
+  <button onclick="document.getElementById('msg01').textContent='Texto alterado!'">Mudar texto</button>
+  <button onclick="document.getElementById('titulo01').style.color='#0f0'">Mudar cor</button>
+</section>
+
+<!-- Missão 02 -->
+<section>
+  <h2>Missão 02 – Eventos</h2>
+  <p id="hover">Passe o mouse aqui</p>
+  <input type="text" id="nome" placeholder="Digite seu nome">
+  <p id="saida02">Olá, ...</p>
+</section>
+
+<!-- Missão 03 -->
+<section>
+  <h2>Missão 03 – Jogo da Adivinhação</h2>
+  <input type="number" id="num03" min="1" max="10">
+  <button onclick="adivinhar()">Tentar</button>
+  <p id="res03"></p>
+</section>
+
+<!-- Missão 04 -->
+<section>
+  <h2>Missão 04 – Pedra, Papel e Tesoura</h2>
+  <button onclick="jogar04('Pedra')">Pedra</button>
+  <button onclick="jogar04('Papel')">Papel</button>
+  <button onclick="jogar04('Tesoura')">Tesoura</button>
+  <p id="res04"></p>
+</section>
+
+<!-- Missão 05 -->
+<section>
+  <h2>Missão 05 – Quiz Educacional</h2>
+  <p>Quanto é 2 + 2?</p>
+  <label><input type="radio" name="a" value="3">3</label>
+  <label><input type="radio" name="a" value="4">4</label>
+  <label><input type="radio" name="a" value="5">5</label>
+  <button onclick="quiz05()">Verificar</button>
+  <p id="res05"></p>
+</section>
+
+<!-- Missão 06 -->
+<section>
+  <h2>Missão 06 – Calculadora de Média</h2>
+  <input type="number" id="n1" placeholder="Nota 1">
+  <input type="number" id="n2" placeholder="Nota 2">
+  <button onclick="media06()">Calcular Média</button>
+  <p id="res06"></p>
+</section>
+
+<!-- Missão 07 -->
+<section>
+  <h2>Missão 07 – Lista de Tarefas</h2>
+  <input type="text" id="tarefa" placeholder="Nova tarefa">
+  <button onclick="adicionarTarefa()">Adicionar</button>
+  <ul id="lista07"></ul>
+</section>
+
+<!-- Missão 08 -->
+<section>
+  <h2>Missão 08 – Semáforo</h2>
+  <div class="lamp r" id="luzR"></div>
+  <div class="lamp a" id="luzA"></div>
+  <div class="lamp v" id="luzV"></div><br>
+  <button onclick="iniciarSemaforo()">Iniciar</button>
+  <button onclick="pararSemaforo()">Parar</button>
+</section>
+
+<!-- Missão 09 -->
+<section>
+  <h2>Missão 09 – Mini Chatbot</h2>
+  <input type="text" id="pergunta" placeholder="Faça uma pergunta...">
+  <button onclick="responder09()">Perguntar</button>
+  <p id="res09"></p>
+</section>
+
+<!-- Missão 10 -->
+<section>
+  <h2>Missão 10 – Jogo da Memória</h2>
+  <button onclick="iniciarMemoria()">Iniciar Jogo</button>
+  <div id="cartas10" style="display:flex;gap:10px;margin-top:10px;"></div>
+</section>
+
+<footer>
+  <p>Desenvolvido por <strong>SeuNome</strong></p>
+</footer>
+
+<script>
+  // Missão 02
+  document.getElementById("hover").addEventListener("mouseover", () => {
+    document.getElementById("hover").textContent = "Você passou o mouse!";
+  });
+  document.getElementById("nome").addEventListener("input", () => {
+    const nome = document.getElementById("nome").value;
+    document.getElementById("saida02").textContent = `Olá, ${nome || '...'}`;
+  });
+
+  // Missão 03
+  let segredo03 = Math.floor(Math.random() * 10) + 1;
+  function adivinhar() {
+    const n = Number(document.getElementById("num03").value);
+    let r = document.getElementById("res03");
+    if (n === segredo03) r.textContent = "Acertou!";
+    else if (n > segredo03) r.textContent = "Muito alto!";
+    else r.textContent = "Muito baixo!";
+  }
+
+  // Missão 04
+  function jogar04(user) {
+    const op = ["Pedra", "Papel", "Tesoura"];
+    const bot = op[Math.floor(Math.random() * 3)];
+    let res = '';
+    if (user === bot) res = "Empate!";
+    else if ((user === "Pedra" && bot === "Tesoura") ||
+             (user === "Papel" && bot === "Pedra") ||
+             (user === "Tesoura" && bot === "Papel")) {
+      res = "Você venceu!";
+    } else {
+      res = "Você perdeu!";
+    }
+    document.getElementById("res04").textContent = `Bot jogou ${bot}. ${res}`;
+  }
+
+  // Missão 05
+  function quiz05() {
+    const marcada = document.querySelector('input[name="a"]:checked');
+    document.getElementById("res05").textContent = marcada?.value === "4" ? "Certo!" : "Errado!";
+  }
+
+  // Missão 06
+  function media06() {
+    const n1 = Number(document.getElementById("n1").value);
+    const n2 = Number(document.getElementById("n2").value);
+    const media = ((n1 + n2) / 2).toFixed(1);
+    document.getElementById("res06").textContent = `Média: ${media} - ${media >= 6 ? "Aprovado" : "Reprovado"}`;
+  }
+
+  // Missão 07
+  function adicionarTarefa() {
+    const txt = document.getElementById("tarefa").value;
+    const li = document.createElement("li");
+    li.textContent = txt;
+    const btn = document.createElement("button");
+    btn.textContent = "Remover";
+    btn.onclick = () => li.remove();
+    li.appendChild(btn);
+    document.getElementById("lista07").appendChild(li);
+    document.getElementById("tarefa").value = "";
+  }
+
+  // Missão 08
+  let i = 0, timer, ordem = ['r', 'a', 'v'];
+  function ligar(cor) {
+    ['r','a','v'].forEach(c => document.getElementById("luz" + c.toUpperCase()).classList.remove("acesa"));
+    document.getElementById("luz" + cor.toUpperCase()).classList.add("acesa");
+  }
+  function iniciarSemaforo() {
+    ligar('r');
+    i = 0;
+    timer = setInterval(() => {
+      ligar(ordem[i % 3]);
+      i++;
+    }, 1000);
+  }
+  function pararSemaforo() {
+    clearInterval(timer);
+    ligar('r');
+  }
+
+  // Missão 09
+  function responder09() {
+    const pergunta = document.getElementById("pergunta").value.toLowerCase();
+    let resposta = "Não entendi...";
+    if (pergunta.includes("oi")) resposta = "Olá!";
+    else if (pergunta.includes("tudo bem")) resposta = "Tudo ótimo!";
+    else if (pergunta.includes("nome")) resposta = "Sou um bot simples.";
+    document.getElementById("res09").textContent = resposta;
+  }
+
+  // Missão 10
+  function iniciarMemoria() {
+    const container = document.getElementById("cartas10");
+    container.innerHTML = "";
+    const simbolos = ["🍎", "🍌", "🍓", "🍇"];
+    const cartas = [...simbolos, ...simbolos].sort(() => 0.5 - Math.random());
+    let aberta = null;
+    cartas.forEach(simbolo => {
+      const btn = document.createElement("button");
+      btn.textContent = "❓";
+      btn.style.fontSize = "20px";
+      btn.onclick = () => {
+        btn.textContent = simbolo;
+        if (!aberta) {
+          aberta = { btn, simbolo };
+        } else {
+          if (aberta.simbolo === simbolo && aberta.btn !== btn) {
+            aberta = null;
+          } else {
+            setTimeout(() => {
+              aberta.btn.textContent = "❓";
+              btn.textContent = "❓";
+              aberta = null;
+            }, 700);
+          }
+        }
+      };
+      container.appendChild(btn);
+    });
+  }
+</script>
+
+</body>
+</html>
